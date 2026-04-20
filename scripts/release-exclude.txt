@@ -1,0 +1,17 @@
+.git/
+database/*.sqlite
+database/*.sqlite-journal
+bootstrap/cache/*.php
+vendor/
+node_modules/
+.env
+.cursor/
+_legacy/
+dist/
+.phpunit.result.cache
+.phpactor.json
+*.zip
+.DS_Store
+storage/logs/*.log
+public/hot
+public/build/

@@ -1,0 +1,19 @@
+# Plesk: Domain → Apache & nginx → Zusätzliche nginx-Direktiven
+# Document Root der Domain auf das Laravel-`public/`-Verzeichnis zeigen lassen
+# (oder Subdomain nur für diese App).
+#
+# Typische Laravel-Weiterleitung an PHP-FPM (Socket ggf. an eure PHP-Version anpassen):
+
+location / {
+    try_files $uri $uri/ /index.php?$query_string;
+}
+
+location ~ \.php$ {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+    fastcgi_pass "unix:/var/run/php/php8.3-fpm.sock";
+}
+
+location ~ /\.(?!well-known).* {
+    deny all;
+}

@@ -1,0 +1,42 @@
+MRSS Ingest — Installation aus dem ZIP-Archiv
+==============================================
+
+Voraussetzungen
+---------------
+- PHP 8.3 oder höher (Extensions: wie in composer.json / Laravel üblich)
+- Composer (https://getcomposer.org)
+- Ein Webserver mit Document Root auf den Ordner "public"
+
+Schritt 1: Archiv entpacken
+---------------------------
+Ordner z. B. "mrss-ingest-YYYYMMDD" an einen passenden Ort legen.
+
+Schritt 2: Abhängigkeiten (CLI-Installer)
+-----------------------------------------
+Im Projektstamm ausführen:
+
+  macOS / Linux:
+    chmod +x install.sh
+    ./install.sh
+
+  Windows (Eingabeaufforderung im Projektstamm):
+    install.bat
+
+Das installiert vendor/, legt bei Bedarf .env an und generiert APP_KEY.
+
+Schritt 3: Webserver
+--------------------
+Document Root muss auf .../public zeigen (nicht auf den Projektstamm).
+
+Schritt 4: Web-Installer
+------------------------
+Im Browser die URL der Anwendung mit Pfad /install aufrufen, z. B.:
+
+  https://ihre-domain.tld/install
+
+Dort: Datenbank, App-URL und erstes Admin-Konto einrichten.
+
+Hinweise
+--------
+- Die Datei .env wird nicht mitgeliefert; sie entsteht aus .env.example.
+- Ohne Composer kann die Anwendung nicht gestartet werden (vendor/ fehlt im ZIP).
